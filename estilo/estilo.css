@@ -1,0 +1,1351 @@
+*{
+
+box-sizing:border-box;
+
+}
+
+
+
+body{
+
+margin:0;
+
+width:100%;
+
+height:100vh;
+
+overflow:hidden;
+
+font-family:monospace;
+
+}
+
+
+
+/* PANTALLA DE CARGA */
+
+
+#carga{
+
+width:100%;
+
+height:100vh;
+
+
+background-image:url("img/fondoo.png");
+
+background-size:cover;
+
+background-position:center;
+
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+
+color:white;
+
+text-align:center;
+
+
+position:relative;
+
+}
+
+
+
+#carga::before{
+
+content:"";
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+
+background:rgba(0,0,0,.55);
+
+}
+
+
+
+#carga h1,
+#carga p,
+#carga .barra{
+
+position:relative;
+
+z-index:2;
+
+}
+
+
+
+
+.barra{
+
+width:300px;
+
+height:25px;
+
+border:3px solid white;
+
+background:rgba(0,0,0,.5);
+
+margin-top:20px;
+
+}
+
+
+
+#progreso{
+
+height:100%;
+
+width:0%;
+
+background:white;
+
+}
+
+
+
+
+
+
+
+/* MUNDO PRINCIPAL */
+
+
+.mundo{
+
+
+width:100%;
+
+height:100vh;
+
+
+background:url("img/fondo.png");
+
+
+background-size:cover;
+
+background-position:center;
+
+
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+
+
+color:white;
+
+
+}
+
+
+
+
+.titulo{
+
+
+background:rgba(0,0,0,.6);
+
+
+padding:20px;
+
+
+border-radius:15px;
+
+
+text-align:center;
+
+
+}
+
+
+
+
+.personajes{
+
+
+display:flex;
+
+gap:40px;
+
+margin:20px;
+
+
+}
+
+
+
+.jugador{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+.jugador img{
+
+    width:120px;
+
+    image-rendering:pixelated;
+
+    transition:0.3s;
+
+}
+
+.jugador img:hover{
+
+    transform:translateY(-8px);
+
+}
+
+
+
+
+
+
+.casa{
+
+
+background:rgba(0,0,0,.4);
+
+
+padding:15px;
+
+
+border-radius:20px;
+
+
+cursor:pointer;
+
+
+text-align:center;
+
+
+}
+
+
+
+.casa img{
+
+
+width:250px;
+
+
+image-rendering:pixelated;
+
+
+transition:.3s;
+
+
+}
+
+
+
+.casa:hover img{
+
+
+transform:scale(1.1);
+
+
+}
+
+
+
+
+
+
+button{
+
+
+padding:15px 30px;
+
+
+font-size:18px;
+
+
+background:#8b5a2b;
+
+
+color:white;
+
+
+border:4px solid #4b2d14;
+
+
+cursor:pointer;
+
+
+border-radius:10px;
+
+
+}
+
+
+
+
+
+
+
+
+/* PETALOS */
+
+
+.petalos{
+
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+
+pointer-events:none;
+
+
+}
+
+
+
+.petalo{
+
+
+position:absolute;
+
+
+font-size:25px;
+
+
+animation:caer 6s infinite;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* CASA */
+
+
+.habitacion{
+
+
+width:100%;
+
+height:100vh;
+
+
+
+background-image:url("img/casafondo.png");
+
+
+background-size:cover;
+
+
+background-position:center;
+
+
+
+
+display:flex;
+
+
+flex-direction:column;
+
+
+justify-content:center;
+
+
+align-items:center;
+
+
+
+
+text-align:center;
+
+
+color:white;
+
+
+
+position:relative;
+
+
+}
+
+
+
+.habitacion::before{
+
+
+content:"";
+
+
+position:absolute;
+
+
+
+width:100%;
+
+height:100%;
+
+
+
+background:rgba(0,0,0,.45);
+
+
+}
+
+
+
+
+.habitacion h1,
+.habitacion p,
+.habitacion .objetos,
+.habitacion button,
+.habitacion img{
+
+
+position:relative;
+
+
+z-index:2;
+
+
+}
+
+
+
+
+
+
+
+/* OBJETOS CASA */
+
+
+.objetos{
+
+
+display:flex;
+
+
+gap:30px;
+
+
+margin:30px;
+
+
+}
+
+
+
+.objeto{
+
+
+background:rgba(0,0,0,.5);
+
+
+padding:20px;
+
+
+border-radius:20px;
+
+
+cursor:pointer;
+
+
+}
+
+
+
+.objeto img{
+
+
+width:100px;
+
+
+image-rendering:pixelated;
+
+
+}
+
+
+
+
+
+
+
+
+
+
+/* GALERIA */
+
+
+.galeria{
+
+display:flex;
+
+gap:25px;
+
+}
+
+
+
+.deslizable{
+
+width:90%;
+
+overflow-x:auto;
+
+scroll-behavior:smooth;
+
+padding:20px;
+
+
+}
+
+
+.deslizable::-webkit-scrollbar{
+
+height:10px;
+
+}
+
+
+.deslizable img{
+
+
+min-width:250px;
+
+height:250px;
+
+
+object-fit:cover;
+
+
+cursor:pointer;
+
+
+border-radius:15px;
+
+
+border:5px solid #5b3a29;
+
+
+transition:.3s;
+
+
+}
+
+
+
+.deslizable img:hover{
+
+
+transform:scale(1.05);
+
+
+}
+
+
+
+.galeria img{
+
+
+width:250px;
+
+
+cursor:pointer;
+
+
+border-radius:15px;
+
+
+transition:.3s;
+
+
+border:5px solid #5b3a29;
+
+
+}
+
+
+
+.galeria img:hover{
+
+
+transform:scale(1.1);
+
+
+}
+
+
+
+
+
+
+
+/* FOTO GRANDE */
+
+
+.imagenRecuerdo{
+
+
+width:400px;
+
+
+max-height:500px;
+
+
+object-fit:cover;
+
+
+border-radius:15px;
+
+
+border:8px solid #5b3a29;
+
+
+}
+
+
+
+
+.descripcion{
+
+
+font-size:20px;
+
+
+background:rgba(0,0,0,.6);
+
+
+padding:15px;
+
+
+border-radius:15px;
+
+
+max-width:500px;
+
+
+}
+
+
+
+
+
+
+
+/* ANIMACIONES */
+
+
+@keyframes flotar{
+
+
+50%{
+
+
+transform:translateY(-15px);
+
+
+}
+
+
+}
+
+
+
+
+
+@keyframes caer{
+
+
+100%{
+
+
+transform:translateY(100vh);
+
+
+opacity:0;
+
+
+}
+
+
+}
+/* LIBRO */
+
+
+.libro{
+
+
+width:500px;
+
+height:350px;
+
+position:relative;
+
+perspective:1000px;
+
+}
+
+
+
+.portada{
+
+
+width:100%;
+
+height:100%;
+
+
+background:rgba(80,45,20,.9);
+
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+
+border-radius:15px;
+
+
+cursor:pointer;
+
+
+transition:1s;
+
+
+backface-visibility:hidden;
+
+
+}
+
+
+
+.pagina{
+
+
+position:absolute;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+
+background:#fff4d6;
+
+
+color:#4b2d14;
+
+
+padding:30px;
+
+
+border-radius:15px;
+
+
+transform:rotateY(180deg);
+
+
+backface-visibility:hidden;
+
+
+
+overflow-y:auto;
+
+
+}
+
+
+
+.libro.abierto .portada{
+
+
+transform:rotateY(-180deg);
+
+
+}
+
+
+
+.libro.abierto .pagina{
+
+
+transform:rotateY(0deg);
+
+
+}
+/* Animación libro */
+
+
+.libro{
+
+
+animation: aparecerLibro .8s ease;
+
+}
+
+
+
+@keyframes aparecerLibro{
+
+
+from{
+
+transform:scale(.7);
+
+opacity:0;
+
+}
+
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+
+}
+
+
+
+.pagina{
+
+
+transition:1s;
+
+box-shadow:0 0 30px rgba(255,255,255,.4);
+
+
+}
+
+
+
+.textoCarta{
+
+
+line-height:1.6;
+
+
+font-size:18px;
+
+
+white-space:pre-line;
+
+
+}
+/* COFRE */
+
+
+.cofreVentana{
+
+
+text-align:center;
+
+
+animation:aparecerLibro .8s ease;
+
+
+}
+
+
+
+
+.itemsCofre{
+
+
+display:flex;
+
+
+gap:30px;
+
+
+justify-content:center;
+
+
+margin:30px;
+
+
+}
+
+
+
+
+.itemRecuerdo{
+
+
+width:140px;
+
+height:150px;
+
+
+background:rgba(0,0,0,.45);
+
+
+border:4px solid #8b5a2b;
+
+
+border-radius:15px;
+
+
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+
+
+cursor:pointer;
+
+
+transition:.3s;
+
+
+}
+
+
+
+.itemRecuerdo img{
+
+
+width:70px;
+
+
+height:70px;
+
+
+image-rendering:pixelated;
+
+
+}
+
+
+
+.itemRecuerdo:hover{
+
+
+transform:scale(1.15);
+
+
+}
+
+
+
+
+.itemRecuerdo:hover{
+
+
+transform:scale(1.15);
+
+
+}
+
+
+
+.itemRecuerdo p{
+
+
+font-size:16px;
+
+
+}
+.listaMusica{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+width:400px;
+
+max-height:450px;
+
+overflow-y:auto;
+
+}
+
+
+
+.cancion{
+
+display:flex;
+
+align-items:center;
+
+gap:20px;
+
+
+background:rgba(0,0,0,.6);
+
+
+padding:15px;
+
+
+border:3px solid #8b5a2b;
+
+
+border-radius:15px;
+
+
+cursor:pointer;
+
+
+transition:.3s;
+
+
+}
+
+
+
+.cancion img{
+
+width:55px;
+
+height:55px;
+
+
+image-rendering:pixelated;
+
+
+}
+
+
+
+.cancion p{
+
+font-size:18px;
+
+}
+
+
+
+.cancion:hover{
+
+transform:scale(1.05);
+
+background:rgba(80,50,20,.8);
+
+}
+/* FONDO DE JUKEBOX */
+
+.listaMusica{
+
+background-image:url("img/fondomusica.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+
+padding:30px;
+
+
+border-radius:20px;
+
+
+border:5px solid #8b5a2b;
+
+
+}
+.pantallaRecuerdos{
+
+width:100%;
+
+height:100vh;
+
+background-image:url("img/fondorecuerdo.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+color:white;
+
+}
+.pantallaAventura{
+    width: 100%;
+    height: 100vh;
+    background-image: url("img/fondoaventura.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.mapaAventura{
+    width: 85%;
+    max-width: 1100px;
+    border: 6px solid #8b5a2b;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,.5);
+}
+.opcionesMapa{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:40px;
+
+    flex-wrap:wrap;
+
+    margin:30px 0;
+
+}
+
+.opcionMapa{
+
+    width:260px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    text-align:center;
+
+}
+
+.opcionMapa:hover{
+
+    transform:scale(1.05);
+
+}
+
+.opcionMapa img{
+
+    width:100%;
+
+    border:5px solid #8b5a2b;
+
+    border-radius:15px;
+
+    box-shadow:0 0 15px rgba(0,0,0,.4);
+
+}
+
+.opcionMapa p{
+
+    margin-top:10px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+}
+.pantallaFinal{
+
+    width:100vw;
+
+    height:100vh;
+
+    background:black;
+
+    color:white;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px;
+
+}
+
+.pantallaFinal h1{
+
+    font-size:50px;
+
+    margin-bottom:25px;
+
+}
+
+.pantallaFinal{
+
+    position: relative;
+
+    width:100vw;
+    height:100vh;
+
+    background-image:url("img/fondofinal.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px;
+
+    color:white;
+
+    overflow:hidden;
+
+}
+.pantallaFinal::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.45);
+
+    z-index:1;
+
+}
+.pantallaFinal h1{
+
+    font-size:55px;
+
+    text-shadow:3px 3px 8px black;
+
+}
+
+.pantallaFinal p{
+
+    font-size:24px;
+
+    max-width:900px;
+
+    line-height:1.8;
+
+    text-shadow:2px 2px 6px black;
+
+}
+.barra{
+
+    width:400px;
+
+    height:25px;
+
+    background:#555;
+
+    border:3px solid #222;
+
+    margin-top:20px;
+
+    overflow:hidden;
+
+}
+
+#progresoSalida{
+
+    width:0%;
+
+    height:100%;
+
+    background:#55ff55;
+
+    transition:width 0.05s linear;
+
+}
+#carga{
+
+    width:100vw;
+    height:100vh;
+
+    background-image:url("img/fondoo.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+}
+
+.petalosFinal{
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+.petaloFinal{
+
+    position:absolute;
+
+    top:-80px;
+
+    width:35px;
+
+    animation:caer linear infinite;
+
+}

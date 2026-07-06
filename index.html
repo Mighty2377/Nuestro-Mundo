@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nuestro Mundo </title>
+
+<link rel="stylesheet" href="estilo.css">
+
+</head>
+
+
+<body>
+
+
+<audio id="musicaFondo" loop>
+
+<source src="audio/musica.mp3.mp3" type="audio/mpeg">
+
+</audio>
+
+
+
+<div id="carga">
+
+
+<h1> Creando nuestro mundo...</h1>
+
+
+<p id="textoCarga">
+
+Generando terreno...
+
+</p>
+
+
+<div class="barra">
+
+<div id="progreso"></div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="mundo" style="display:none;">
+
+
+
+<div class="petalos">
+
+<span class="petalo" style="left:10%;animation-delay:0s;">🌸</span>
+<span class="petalo" style="left:30%;animation-delay:2s;">🌸</span>
+<span class="petalo" style="left:50%;animation-delay:1s;">🌸</span>
+<span class="petalo" style="left:80%;animation-delay:3s;">🌸</span>
+
+</div>
+
+
+
+<div class="titulo">
+
+
+<h1> Nuestro Mundo </h1>
+
+
+<p>
+
+Una aventura que comenzó el
+
+<br>
+
+<b>07 / 07 / 2023</b>
+
+</p>
+
+
+</div>
+
+
+
+<div class="personajes">
+
+    <div class="jugador">
+        <img src="img/skins/skin1.png" alt="Skin 1">
+    </div>
+
+    <div class="jugador">
+        <img src="img/skins/skin2.png" alt="Skin 2">
+    </div>
+
+</div>
+
+
+
+
+<div class="zona-casa">
+
+    <div class="casa" onclick="entrarCasa()">
+
+        <img src="img/casa.png">
+
+        <p>Entrar a nuestra casa</p>
+
+    </div>
+
+</div>
+
+<button onclick="salirDelMundo()">
+    Salir del mundo
+</button>
+
+<button onclick="entrar()">
+
+▶ Clickeame... 
+
+</button>
+
+
+
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
